@@ -1,0 +1,110 @@
+table Analytics_Regional
+	lineageTag: 192485dc-4154-56e1-80ea-73586bf7878a
+
+	column wilayah
+		dataType: string
+		lineageTag: 8cdfb8c8-fb79-5d24-baa3-93f3fac3a8c5
+		summarizeBy: none
+		sourceColumn: wilayah
+
+	column jumlah_provinsi
+		dataType: int64
+		formatString: 0
+		lineageTag: 10478cc0-ffc6-5821-af4b-51f06938f298
+		summarizeBy: sum
+		sourceColumn: jumlah_provinsi
+
+	column indeks_pendidikan
+		dataType: double
+		formatString: 0.00
+		lineageTag: 31f67e4d-6003-5b55-8933-5b4a70a2c3ca
+		summarizeBy: average
+		sourceColumn: indeks_pendidikan
+
+	column hls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: a1f744a1-3872-5f6d-b102-2f90c094eb54
+		summarizeBy: average
+		sourceColumn: hls_metode_baru
+
+	column rls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: ce63b074-a157-5e93-9bbd-23b6561f76a6
+		summarizeBy: average
+		sourceColumn: rls_metode_baru
+
+	column tingkat_penyelesaian_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4fc84f7f-2fa1-5671-b62f-c38cf379f438
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_sma
+
+	column indeks_infrastruktur_komposit
+		dataType: double
+		formatString: 0.00
+		lineageTag: 03c7452e-c16c-51b8-a581-2ca94d597fc7
+		summarizeBy: average
+		sourceColumn: indeks_infrastruktur_komposit
+
+	column persentase_ruang_kelas_sma_baik
+		dataType: double
+		formatString: 0.00
+		lineageTag: 82481989-83ba-5c98-b74a-3a568d14ae6a
+		summarizeBy: average
+		sourceColumn: persentase_ruang_kelas_sma_baik
+
+	column persentase_peserta_didik_5_24_mengakses_internet
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8403dd67-6d70-503e-af94-128409648e7a
+		summarizeBy: average
+		sourceColumn: persentase_peserta_didik_5_24_mengakses_internet
+
+	column persentase_ketersediaan_air_bersih
+		dataType: double
+		formatString: 0.00
+		lineageTag: 23b3766e-2916-589f-95d8-ca0a9485c897
+		summarizeBy: average
+		sourceColumn: persentase_ketersediaan_air_bersih
+
+	column persentase_ketersediaan_toilet
+		dataType: double
+		formatString: 0.00
+		lineageTag: 04a144b4-0abb-59b0-bf62-23342bd2886a
+		summarizeBy: average
+		sourceColumn: persentase_ketersediaan_toilet
+
+	column guru_per_100_siswa_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 12711390-8f90-554b-bd62-ae53964d779d
+		summarizeBy: average
+		sourceColumn: guru_per_100_siswa_sma
+
+	column rasio_siswa_per_ruang_kelas_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 30e95583-3e86-5372-b166-4aadc0c393bc
+		summarizeBy: average
+		sourceColumn: rasio_siswa_per_ruang_kelas_sma
+
+	column aps_usia_16_18_persen
+		dataType: double
+		formatString: 0.00
+		lineageTag: b7aff040-6e54-5da1-968e-904b6bc0208b
+		summarizeBy: average
+		sourceColumn: aps_usia_16_18_persen
+
+	partition Analytics_Regional = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\analytics_regional_summary.csv"),[Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"wilayah", type text}, {"jumlah_provinsi", Int64.Type}, {"indeks_pendidikan", type number}, {"hls_metode_baru", type number}, {"rls_metode_baru", type number}, {"tingkat_penyelesaian_sma", type number}, {"indeks_infrastruktur_komposit", type number}, {"persentase_ruang_kelas_sma_baik", type number}, {"persentase_peserta_didik_5_24_mengakses_internet", type number}, {"persentase_ketersediaan_air_bersih", type number}, {"persentase_ketersediaan_toilet", type number}, {"guru_per_100_siswa_sma", type number}, {"rasio_siswa_per_ruang_kelas_sma", type number}, {"aps_usia_16_18_persen", type number}}, "en-US")
+				in
+				    #"Changed Type"
+

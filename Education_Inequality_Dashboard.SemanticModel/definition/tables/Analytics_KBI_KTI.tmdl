@@ -1,0 +1,66 @@
+table Analytics_KBI_KTI
+	lineageTag: 9b504ee7-4ae8-5400-ae2a-951c1d4ef061
+
+	column indikator
+		dataType: string
+		lineageTag: 58c764fb-01c3-540c-8c0d-6bc240cd5951
+		summarizeBy: none
+		sourceColumn: indikator
+
+	column kolom
+		dataType: string
+		lineageTag: a8eca492-bf5c-5f36-8cd0-5ba94c9c0132
+		summarizeBy: none
+		sourceColumn: kolom
+
+	column rata_rata_kbi
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1448f96b-fb17-5c05-9e3f-843c14520ccf
+		summarizeBy: average
+		sourceColumn: rata_rata_kbi
+
+	column rata_rata_kti
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8e3f236f-2848-5760-a05a-52f7c9b05937
+		summarizeBy: average
+		sourceColumn: rata_rata_kti
+
+	column selisih_kbi_kti
+		dataType: double
+		formatString: 0.00
+		lineageTag: f3a96de8-ebf9-519b-b3fc-329d44ab2b0c
+		summarizeBy: average
+		sourceColumn: selisih_kbi_kti
+
+	column welch_t_pvalue
+		dataType: double
+		formatString: 0.00
+		lineageTag: 31efd172-5815-5593-b82a-945e3bb0935f
+		summarizeBy: average
+		sourceColumn: welch_t_pvalue
+
+	column mann_whitney_pvalue
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1e350d1a-3791-55e5-8000-44ea51b4924c
+		summarizeBy: average
+		sourceColumn: mann_whitney_pvalue
+
+	column signifikan_5pct
+		dataType: string
+		lineageTag: 809eb9cf-d4b0-588d-a5c3-1d4665638499
+		summarizeBy: none
+		sourceColumn: signifikan_5pct
+
+	partition Analytics_KBI_KTI = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\analytics_kbi_vs_kti.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"indikator", type text}, {"kolom", type text}, {"rata_rata_kbi", type number}, {"rata_rata_kti", type number}, {"selisih_kbi_kti", type number}, {"welch_t_pvalue", type number}, {"mann_whitney_pvalue", type number}, {"signifikan_5pct", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

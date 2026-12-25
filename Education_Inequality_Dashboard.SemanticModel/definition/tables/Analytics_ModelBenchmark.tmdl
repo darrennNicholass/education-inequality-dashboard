@@ -1,0 +1,88 @@
+table Analytics_ModelBenchmark
+	lineageTag: 4ac34ce9-5f52-5d0e-9dc1-4da55d4508b8
+
+	column eksperimen
+		dataType: string
+		lineageTag: d6e53440-74a4-5019-8e13-d9fd1dd915bf
+		summarizeBy: none
+		sourceColumn: eksperimen
+
+	column model
+		dataType: string
+		lineageTag: c4748af1-267c-53f9-875a-4b74fcfe7306
+		summarizeBy: none
+		sourceColumn: model
+
+	column jumlah_fitur
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cc0c004-3e38-5d5e-bb51-de8210ecf8a8
+		summarizeBy: sum
+		sourceColumn: jumlah_fitur
+
+	column train_r2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 276927c5-862c-5ea6-ac7e-0b3609bc8729
+		summarizeBy: average
+		sourceColumn: train_r2
+
+	column loocv_r2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 207b85d2-f366-5011-bce4-177dec4c7fc0
+		summarizeBy: average
+		sourceColumn: loocv_r2
+
+	column loocv_mae
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4b7383b8-6eb3-54ff-986f-36b9ed4d2932
+		summarizeBy: average
+		sourceColumn: loocv_mae
+
+	column loocv_rmse
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8df5f2b9-d2ea-546d-b59c-0bb39a84778e
+		summarizeBy: average
+		sourceColumn: loocv_rmse
+
+	column spatial_cv_r2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3f55581b-4060-5c7c-b4e1-ea0d9c813a48
+		summarizeBy: average
+		sourceColumn: spatial_cv_r2
+
+	column spatial_cv_rmse
+		dataType: double
+		formatString: 0.00
+		lineageTag: 80dc9946-d2cc-551e-9e3c-1ec102c70914
+		summarizeBy: average
+		sourceColumn: spatial_cv_rmse
+
+	column rkf_r2_mean
+		dataType: double
+		formatString: 0.00
+		lineageTag: a7ac3af3-dae3-53a7-a5a1-ef0ade28191f
+		summarizeBy: average
+		sourceColumn: rkf_r2_mean
+
+	column rkf_r2_std
+		dataType: double
+		formatString: 0.00
+		lineageTag: eb9cba0c-810a-55c3-8bee-2d0f8c2ed858
+		summarizeBy: average
+		sourceColumn: rkf_r2_std
+
+	partition Analytics_ModelBenchmark = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\analytics_model_benchmark.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"eksperimen", type text}, {"model", type text}, {"jumlah_fitur", Int64.Type}, {"train_r2", type number}, {"loocv_r2", type number}, {"loocv_mae", type number}, {"loocv_rmse", type number}, {"spatial_cv_r2", type number}, {"spatial_cv_rmse", type number}, {"rkf_r2_mean", type number}, {"rkf_r2_std", type number}}, "en-US")
+				in
+				    #"Changed Type"
+

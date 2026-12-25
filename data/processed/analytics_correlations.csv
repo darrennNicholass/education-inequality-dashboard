@@ -1,0 +1,12 @@
+kolom,indikator,kategori,pearson_r_edu,pearson_p_edu,spearman_rho_edu,spearman_p_edu,pearson_r_tanpa_papua,pearson_p_tanpa_papua,spearman_rho_tanpa_papua,pearson_r_sma_completion,pearson_p_sma_completion,pearson_r_hls,pearson_r_rls,signifikan_pearson_5pct,signifikan_tanpa_papua_5pct
+persentase_ketersediaan_air_bersih,Akses Air Bersih Sekolah (%),Infrastruktur Fisik,0.4907,0.0044,0.2617,0.1479,0.294,0.1085,0.1879,0.683,0.0,0.3429,0.492,Ya,Tidak
+persentase_peserta_didik_5_24_mengakses_internet,Akses Internet Peserta Didik (%),Infrastruktur Digital,0.3715,0.0363,0.1525,0.4047,0.1032,0.5807,0.0677,0.5346,0.0016,0.3531,0.3082,Ya,Tidak
+rasio_siswa_per_ruang_kelas_sma,Rasio Siswa per Ruang Kelas,Kapasitas Kelas,-0.2283,0.2087,-0.1639,0.3702,-0.2263,0.2208,-0.1419,-0.0982,0.593,-0.2571,-0.1618,Tidak,Tidak
+persentase_ruang_kelas_sma_baik,Ruang Kelas Kondisi Baik (%),Infrastruktur Fisik,0.2045,0.2616,0.0033,0.9857,0.0674,0.7188,-0.0915,0.3455,0.0528,0.0086,0.2974,Tidak,Tidak
+persentase_ketersediaan_toilet,Ketersediaan Toilet Layak (%),Infrastruktur Fisik,0.1994,0.2738,0.1828,0.3168,0.0914,0.6248,0.1216,0.3315,0.0638,0.0753,0.244,Tidak,Tidak
+guru_per_100_siswa_sma,Guru per 100 Siswa SMA,Rasio Guru,0.1931,0.2896,0.1316,0.4728,0.1878,0.3117,0.1141,-0.0167,0.9276,0.3373,0.0544,Tidak,Tidak
+persentase_ruang_kelas_rusak_berat,Ruang Kelas Rusak Berat (%),Infrastruktur Fisik,-0.0396,0.8296,-0.0984,0.592,-0.0574,0.7589,-0.0946,-0.27,0.135,0.0732,-0.1091,Tidak,Tidak
+indeks_infrastruktur_komposit,Indeks Infrastruktur Komposit (%),Komposit Infrastruktur,0.348,0.051,0.136,0.458,0.1396,0.454,0.0496,0.524,0.0021,0.2172,0.3668,Tidak,Tidak
+aps_usia_16_18_persen,APS Usia 16-18 Tahun (%),Partisipasi (Dekat Target HLS),0.7153,0.0,0.6943,0.0,0.6675,0.0,0.6637,0.5199,0.0023,0.8652,0.4658,Ya,Ya
+apm_sma,APM SMA/Sederajat (%),Partisipasi (Dekat Target HLS),0.7468,0.0,0.6957,0.0,0.6678,0.0,0.6653,0.6243,0.0001,0.8443,0.5269,Ya,Ya
+tingkat_penyelesaian_sma,Tingkat Penyelesaian SMA (%),Capaian Pendidikan,0.8448,0.0,0.7973,0.0,0.804,0.0,0.777,1.0,0.0,0.6509,0.8053,Ya,Ya

@@ -1,0 +1,171 @@
+table Analytics_FeatureImportance
+	lineageTag: eb6addf0-0268-59e5-8d37-f80e4dd3f282
+
+	column kolom
+		dataType: string
+		lineageTag: ca60bd79-84a1-575d-8ffc-538f3d43f342
+		summarizeBy: none
+		sourceColumn: kolom
+
+	column indikator
+		dataType: string
+		lineageTag: 6ae942ee-db18-59ed-a15b-e8ecf8d52bab
+		summarizeBy: none
+		sourceColumn: indikator
+		sortByColumn: peringkat_sensitivitas
+
+	column kategori
+		dataType: string
+		lineageTag: 8f1f5ef2-e47e-5e7b-bbfa-6835fbb62dff
+		summarizeBy: none
+		sourceColumn: kategori
+
+	column std_coef_ridge
+		dataType: double
+		formatString: 0.00
+		lineageTag: 30ad80ee-b0a5-5cf6-8b96-adcdbb3ed552
+		summarizeBy: average
+		sourceColumn: std_coef_ridge
+
+	column abs_std_coef
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3827b567-f60d-5363-886f-4af830765d89
+		summarizeBy: average
+		sourceColumn: abs_std_coef
+
+	column raw_coef_per_unit
+		dataType: double
+		formatString: 0.00
+		lineageTag: fbb444b0-527f-53e8-bb73-6773aad0785c
+		summarizeBy: average
+		sourceColumn: raw_coef_per_unit
+
+	column perm_importance_r2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4a904a69-ee8b-537c-acde-f0e9127ba280
+		summarizeBy: average
+		sourceColumn: perm_importance_r2
+
+	column perm_importance_std
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5bb5b13b-5bfb-5d2c-bbcb-d5bfaf44ccc8
+		summarizeBy: average
+		sourceColumn: perm_importance_std
+
+	column vif
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8764a1b8-e831-5e86-8aae-94adddb7bc31
+		summarizeBy: average
+		sourceColumn: vif
+
+	column mean_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: ef0e2b56-7619-520b-98ed-14041c1d8f3e
+		summarizeBy: average
+		sourceColumn: mean_2023
+
+	column std_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: a2fbd2fa-333f-53e1-b201-a0d36a2e46ec
+		summarizeBy: average
+		sourceColumn: std_2023
+
+	column min_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0f91623a-9918-554b-8f76-a1aa5b8ecf71
+		summarizeBy: average
+		sourceColumn: min_2023
+
+	column p10_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: 79c5ed87-0745-5802-9696-4507289122f0
+		summarizeBy: average
+		sourceColumn: p10_2023
+
+	column p25_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: f37923fb-9aea-5302-8dc5-184d10b02ad1
+		summarizeBy: average
+		sourceColumn: p25_2023
+
+	column median_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2001f80a-92c9-5eb2-902b-0e23b0128536
+		summarizeBy: average
+		sourceColumn: median_2023
+
+	column p75_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: 37875e0b-2e08-5a20-88ba-059f2f1c1949
+		summarizeBy: average
+		sourceColumn: p75_2023
+
+	column p90_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: d1eae60e-1cd0-5991-857b-3108cf0fc145
+		summarizeBy: average
+		sourceColumn: p90_2023
+
+	column max_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2a529e1b-128b-580a-a93b-6758569bf3bd
+		summarizeBy: average
+		sourceColumn: max_2023
+
+	column efek_1sd_positif
+		dataType: double
+		formatString: 0.00
+		lineageTag: 513f0433-42fd-5593-bac6-c9e05a44e2e8
+		summarizeBy: average
+		sourceColumn: efek_1sd_positif
+
+	column skenario_langkah
+		dataType: string
+		lineageTag: 4ccb36b2-561f-5437-ade8-942349c8030c
+		summarizeBy: none
+		sourceColumn: skenario_langkah
+
+	column efek_langkah_realistis
+		dataType: double
+		formatString: 0.00
+		lineageTag: ff9df79f-d7a0-5bb5-8d6a-871971836425
+		summarizeBy: average
+		sourceColumn: efek_langkah_realistis
+
+	column efek_menuju_kuartil_atas
+		dataType: double
+		formatString: 0.00
+		lineageTag: 49ca7519-58e1-5a8b-a6a5-e4b3f51e7609
+		summarizeBy: average
+		sourceColumn: efek_menuju_kuartil_atas
+
+	column peringkat_sensitivitas
+		dataType: int64
+		formatString: 0
+		lineageTag: c2c6ae4c-f8ea-516b-a9b8-0d87b69382d7
+		summarizeBy: none
+		sourceColumn: peringkat_sensitivitas
+
+	partition Analytics_FeatureImportance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\analytics_feature_importance.csv"),[Delimiter=",", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"kolom", type text}, {"indikator", type text}, {"kategori", type text}, {"std_coef_ridge", type number}, {"abs_std_coef", type number}, {"raw_coef_per_unit", type number}, {"perm_importance_r2", type number}, {"perm_importance_std", type number}, {"vif", type number}, {"mean_2023", type number}, {"std_2023", type number}, {"min_2023", type number}, {"p10_2023", type number}, {"p25_2023", type number}, {"median_2023", type number}, {"p75_2023", type number}, {"p90_2023", type number}, {"max_2023", type number}, {"efek_1sd_positif", type number}, {"skenario_langkah", type text}, {"efek_langkah_realistis", type number}, {"efek_menuju_kuartil_atas", type number}, {"peringkat_sensitivitas", Int64.Type}}, "en-US")
+				in
+				    #"Changed Type"
+

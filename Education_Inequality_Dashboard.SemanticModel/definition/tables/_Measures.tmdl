@@ -1,0 +1,448 @@
+table _Measures
+	lineageTag: 3b0117fa-091a-5e4b-9b97-0a5e47fcaefc
+
+	measure 'Indeks Pendidikan Rerata' = AVERAGE(Education[indeks_pendidikan])
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: 959e3433-442a-504f-a493-278dfffc7c1f
+
+	measure 'Indeks Pendidikan Resmi BPS' = CALCULATE(MAX(BPS_34Provinsi[indeks_pendidikan]), BPS_34Provinsi[provinsi] = "Indonesia")
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: d785ccc1-be52-5cbb-9a20-a4ccc1d3138f
+
+	measure 'Gap Indeks Pendidikan' = MAX(Education[indeks_pendidikan]) - MIN(Education[indeks_pendidikan])
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: d4ad0f4a-5581-5b2b-8bf5-35f2bf6589ce
+
+	measure 'Std Dev Indeks Pendidikan' = STDEV.P(Education[indeks_pendidikan])
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: 8c373132-97f0-53d8-8356-6b712e6c08fe
+
+	measure 'Penyelesaian SMA (%)' = AVERAGE(Education[tingkat_penyelesaian_sma])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 44eeaddc-505a-5a02-bf6d-cf69fbee14fa
+
+	measure 'Rata-Rata Lama Sekolah (Thn)' = AVERAGE(Education[rls_metode_baru])
+		formatString: 0.00" thn"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 88fc22e7-6bb7-5a00-9bbe-b0f16ff7d53c
+
+	measure 'Harapan Lama Sekolah (Thn)' = AVERAGE(Education[hls_metode_baru])
+		formatString: 0.00" thn"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 7c6de25d-8d95-5224-ad0a-b391fa9e2282
+
+	measure 'Ruang Kelas Baik (%)' = AVERAGE(Education[persentase_ruang_kelas_sma_baik])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: d5d3838c-66e3-5aff-a7f8-d675d15a9f23
+
+	measure 'Akses Internet Siswa (%)' = AVERAGE(Education[persentase_peserta_didik_5_24_mengakses_internet])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 09903b45-0d90-5010-bf30-242dc843b3b6
+
+	measure 'Akses Air Bersih (%)' = AVERAGE(Education[persentase_ketersediaan_air_bersih])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: f9c6ba9c-bf70-50bc-9ec4-c0d8bac31a94
+
+	measure 'Ketersediaan Toilet (%)' = AVERAGE(Education[persentase_ketersediaan_toilet])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: eb5c60fa-126e-543f-8dba-b8b04400a52e
+
+	measure 'Indeks Infrastruktur Komposit (%)' = AVERAGE(Education[indeks_infrastruktur_komposit])
+		formatString: 0.00"%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 9b82d0ca-2696-5457-9482-afb12d1961d3
+
+	measure 'Provinsi Di Bawah Rerata' =
+			VAR RerataNasional = CALCULATE(AVERAGE(Education[indeks_pendidikan]), ALL(Education))
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            VALUES(Education[provinsi]),
+			            CALCULATE(AVERAGE(Education[indeks_pendidikan])) < RerataNasional
+			        )
+			    )
+		formatString: 0
+		displayFolder: 01. KPI Nasional
+		lineageTag: 90ebcc8d-e6a4-5ce9-9b7c-f58154a82277
+
+	measure 'Jumlah Provinsi Q4 Kritis' =
+			CALCULATE(
+			    COUNTROWS(Education),
+			    Education[kuadran_pendidikan] = "Q4: Prioritas Kritis (Infra Rendah, Edu Rendah)"
+			)
+		formatString: 0
+		displayFolder: 01. KPI Nasional
+		lineageTag: a42b1484-fe33-5fea-9770-9ab64f54c48a
+
+	measure 'Provinsi Tertinggi Label' =
+			VAR TopVal = MAX(Education[indeks_pendidikan])
+			VAR TopProv = CALCULATE(FIRSTNONBLANK(Education[provinsi], 1), FILTER(Education, Education[indeks_pendidikan] = TopVal))
+			RETURN TopProv & " (" & FORMAT(TopVal, "0.00") & ")"
+		displayFolder: 01. KPI Nasional
+		lineageTag: c7c0ae16-3ede-5fa1-b0c4-412c061f8c66
+
+	measure 'Provinsi Terendah Label' =
+			VAR MinVal = MIN(Education[indeks_pendidikan])
+			VAR MinProv = CALCULATE(FIRSTNONBLANK(Education[provinsi], 1), FILTER(Education, Education[indeks_pendidikan] = MinVal))
+			RETURN MinProv & " (" & FORMAT(MinVal, "0.00") & ")"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 709731fa-30c2-5e1d-aad5-2c6bfa449e3e
+
+	measure 'Tertinggi vs Terendah Ringkas' =
+			VAR TopVal = MAX(Education[indeks_pendidikan])
+			VAR MinVal = MIN(Education[indeks_pendidikan])
+			RETURN FORMAT(TopVal, "0.00") & " vs " & FORMAT(MinVal, "0.00")
+		displayFolder: 01. KPI Nasional
+		lineageTag: a11c7777-195e-5c86-875c-7628f9ae0214
+
+	measure 'Sublabel Tertinggi vs Terendah' =
+			VAR TopVal = MAX(Education[indeks_pendidikan])
+			VAR MinVal = MIN(Education[indeks_pendidikan])
+			VAR TopP = CALCULATE(FIRSTNONBLANK(Education[provinsi], 1), FILTER(Education, Education[indeks_pendidikan] = TopVal))
+			VAR MinP = CALCULATE(FIRSTNONBLANK(Education[provinsi], 1), FILTER(Education, Education[indeks_pendidikan] = MinVal))
+			RETURN TopP & " vs " & MinP
+		displayFolder: 01. KPI Nasional
+		lineageTag: 12d9a01d-90e4-568c-b7c1-714ab3915116
+
+	measure 'Sublabel Gap & Rerata BPS' = "Resmi BPS: 65.76 | Gap: " & FORMAT([Gap Indeks Pendidikan], "0.00") & " pt"
+		displayFolder: 01. KPI Nasional
+		lineageTag: b37a5840-868c-5d06-9579-62a775c944e0
+
+	measure 'Sublabel Bawah Rerata' = "dari " & COUNTROWS(Education) & " prov | Std: " & FORMAT([Std Dev Indeks Pendidikan], "0.00") & " | " & [Jumlah Provinsi Q4 Kritis] & " Q4 Kritis"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 3671fa8d-9ff6-538c-b2d8-65b9b22c9ba9
+
+	measure 'Sublabel SMA & RLS' = "RLS: " & FORMAT([Rata-Rata Lama Sekolah (Thn)], "0.00") & " thn | HLS: " & FORMAT([Harapan Lama Sekolah (Thn)], "0.00") & " thn"
+		displayFolder: 01. KPI Nasional
+		lineageTag: d022e142-f17f-5e01-b52d-2c9ed16e35bb
+
+	measure 'Sublabel Ruang & Air' = "Air Bersih: " & FORMAT([Akses Air Bersih (%)], "0.0") & "% | Toilet: " & FORMAT([Ketersediaan Toilet (%)], "0.0") & "%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: c98e31fb-8c31-5755-909b-1e11f6e95052
+
+	measure 'Sublabel Internet KBI KTI' = "KBI-KTI: +10.3 pp* | Papua: 32.9%"
+		displayFolder: 01. KPI Nasional
+		lineageTag: 16041001-3c54-5e72-9314-b3be39f5e579
+
+	measure 'Garis Rerata Indeks Nasional' = CALCULATE(AVERAGE(Education[indeks_pendidikan]), ALL(Education))
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: 69b198de-0bda-5fcc-9c2e-981608c5be31
+
+	measure 'Garis Rerata Infra Nasional' = CALCULATE(AVERAGE(Education[indeks_infrastruktur_komposit]), ALL(Education))
+		formatString: 0.00
+		displayFolder: 01. KPI Nasional
+		lineageTag: 74e36465-a3cd-5e61-87cf-f761e215d66d
+
+	measure 'Insight Page 1 - Temuan' =
+			VAR ScopeLbl = IF(ISFILTERED(Education[provinsi]), SELECTEDVALUE(Education[provinsi], "Wilayah Terpilih"),
+			               IF(ISFILTERED(Education[wilayah]), "Wilayah " & SELECTEDVALUE(Education[wilayah], "Terpilih"),
+			               IF(ISFILTERED(Education[kawasan]), SELECTEDVALUE(Education[kawasan], "Terpilih"), "Nasional (32 Provinsi)")))
+			VAR AvgIdx = [Indeks Pendidikan Rerata]
+			VAR GapIdx = [Gap Indeks Pendidikan]
+			VAR AvgSMA = [Penyelesaian SMA (%)]
+			VAR AvgAir = [Akses Air Bersih (%)]
+			VAR AvgNet = [Akses Internet Siswa (%)]
+			VAR BelowN = [Provinsi Di Bawah Rerata]
+			VAR TotN = COUNTROWS(Education)
+			RETURN
+			    "TEMUAN — " & ScopeLbl & UNICHAR(10) &
+			    "Rerata Indeks Pendidikan tercatat " & FORMAT(AvgIdx, "0.00") & " poin dengan rentang kesenjangan " &
+			    FORMAT(GapIdx, "0.00") & " poin (" & [Sublabel Tertinggi vs Terendah] & "). Sebanyak " &
+			    BelowN & " dari " & TotN & " provinsi berada di bawah rerata nasional (66,71). Penyelesaian SMA rata-rata " &
+			    FORMAT(AvgSMA, "0.0") & "%, akses air bersih " & FORMAT(AvgAir, "0.0") & "%, dan akses internet siswa " &
+			    FORMAT(AvgNet, "0.0") & "%."
+		displayFolder: 02. Dynamic Insights Page 1
+		lineageTag: 6bd4ec6b-032a-5a2c-88ee-f1f418e71bed
+
+	measure 'Insight Page 1 - Interpretasi' =
+			"INTERPRETASI" & UNICHAR(10) &
+			"Ketimpangan infrastruktur KBI vs KTI terbukti signifikan secara statistik pada seluruh fasilitas fisik dan digital (toilet +11,0 pp, internet +10,3 pp, ruang kelas baik +9,8 pp, air bersih +7,2 pp; p < 0,02). Akses air bersih memiliki asosiasi terkuat dengan Indeks Pendidikan (r=0,491) dan Penyelesaian SMA (r=0,683), sedangkan korelasi internet (r=0,372) sangat dipengaruhi outlier Papua (turun ke r=0,103 tanpa Papua)."
+		displayFolder: 02. Dynamic Insights Page 1
+		lineageTag: 7c11e2fc-7ae8-5940-afdc-362675ac3f8e
+
+	measure 'Insight Page 1 - Rekomendasi' =
+			VAR Q4Count = [Jumlah Provinsi Q4 Kritis]
+			RETURN
+			    "REKOMENDASI PRIORITAS" & UNICHAR(10) &
+			    "Fokuskan evaluasi terpadu pada " & Q4Count & " provinsi Kuadran 4 Prioritas Kritis (Papua, Kalbar, NTT, Sulbar, Papua Barat, Kalteng, NTB) yang tertinggal pada infrastruktur sekaligus capaian pendidikan. Untuk provinsi Kuadran 2 Resilien (Maluku, Aceh, Sultra), percepat rehabilitasi fasilitas dasar; untuk Kuadran 3 Paradoks (Jateng, Gorontalo, Jatim), evaluasi hambatan transisi SMP-SMA non-fisik."
+		displayFolder: 02. Dynamic Insights Page 1
+		lineageTag: e5ebfd84-9e7a-569e-a10a-2923a7653595
+
+	measure 'Baseline - Air Bersih (%)' = COALESCE(AVERAGE(Education[persentase_ketersediaan_air_bersih]), 87.229687)
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: a16af5e9-9751-5836-a5dd-597a092e996d
+
+	measure 'Baseline - Ruang Kelas Baik (%)' = COALESCE(AVERAGE(Education[persentase_ruang_kelas_sma_baik]), 64.149062)
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 4bcc2461-00fd-5d02-8939-baeb27f5d81a
+
+	measure 'Baseline - Akses Internet (%)' = COALESCE(AVERAGE(Education[persentase_peserta_didik_5_24_mengakses_internet]), 73.490938)
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 932d8908-7888-5121-a404-ecfb86acc3a0
+
+	measure 'Baseline - Siswa per Kelas' = COALESCE(AVERAGE(Education[rasio_siswa_per_ruang_kelas_sma]), 27.337656)
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 75dd26cc-b939-5a89-8894-0eca937baaf0
+
+	measure 'Baseline - APS 16-18 (%)' = COALESCE(AVERAGE(Education[aps_usia_16_18_persen]), 75.385625)
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: e3ad67b8-efe5-57fc-b245-52f6dd490324
+
+	measure 'Input - Air Bersih (%)' =
+			VAR HasFilter = ISFILTERED('p_AirBersih'[p_AirBersih])
+			VAR SelectedParam = 'p_AirBersih'[p_AirBersih Value]
+			VAR RangeVal =
+			    IF(
+			        MIN('p_AirBersih'[p_AirBersih]) > CALCULATE(MIN('p_AirBersih'[p_AirBersih]), ALL('p_AirBersih')),
+			        MIN('p_AirBersih'[p_AirBersih]),
+			        MAX('p_AirBersih'[p_AirBersih])
+			    )
+			RETURN
+			    IF(NOT HasFilter, [Baseline - Air Bersih (%)], COALESCE(SelectedParam, RangeVal))
+		formatString: 0.0"%"
+		displayFolder: 03. What-If Simulation
+		lineageTag: d593fa32-3b9c-53ba-888b-c94e40bbc63f
+
+	measure 'Input - Ruang Kelas Baik (%)' =
+			VAR HasFilter = ISFILTERED('p_RuangKelasBaik'[p_RuangKelasBaik])
+			VAR SelectedParam = 'p_RuangKelasBaik'[p_RuangKelasBaik Value]
+			VAR RangeVal =
+			    IF(
+			        MIN('p_RuangKelasBaik'[p_RuangKelasBaik]) > CALCULATE(MIN('p_RuangKelasBaik'[p_RuangKelasBaik]), ALL('p_RuangKelasBaik')),
+			        MIN('p_RuangKelasBaik'[p_RuangKelasBaik]),
+			        MAX('p_RuangKelasBaik'[p_RuangKelasBaik])
+			    )
+			RETURN
+			    IF(NOT HasFilter, [Baseline - Ruang Kelas Baik (%)], COALESCE(SelectedParam, RangeVal))
+		formatString: 0.0"%"
+		displayFolder: 03. What-If Simulation
+		lineageTag: 3db8c445-dd16-54ea-a623-a645148b9cb9
+
+	measure 'Input - Akses Internet (%)' =
+			VAR HasFilter = ISFILTERED('p_Internet'[p_Internet])
+			VAR SelectedParam = 'p_Internet'[p_Internet Value]
+			VAR RangeVal =
+			    IF(
+			        MIN('p_Internet'[p_Internet]) > CALCULATE(MIN('p_Internet'[p_Internet]), ALL('p_Internet')),
+			        MIN('p_Internet'[p_Internet]),
+			        MAX('p_Internet'[p_Internet])
+			    )
+			RETURN
+			    IF(NOT HasFilter, [Baseline - Akses Internet (%)], COALESCE(SelectedParam, RangeVal))
+		formatString: 0.0"%"
+		displayFolder: 03. What-If Simulation
+		lineageTag: d1921b87-6419-5f20-8756-0a8e6af40d3b
+
+	measure 'Input - Siswa per Kelas' =
+			VAR HasFilter = ISFILTERED('p_SiswaPerKelas'[p_SiswaPerKelas])
+			VAR SelectedParam = 'p_SiswaPerKelas'[p_SiswaPerKelas Value]
+			VAR RangeVal =
+			    IF(
+			        MIN('p_SiswaPerKelas'[p_SiswaPerKelas]) > CALCULATE(MIN('p_SiswaPerKelas'[p_SiswaPerKelas]), ALL('p_SiswaPerKelas')),
+			        MIN('p_SiswaPerKelas'[p_SiswaPerKelas]),
+			        MAX('p_SiswaPerKelas'[p_SiswaPerKelas])
+			    )
+			RETURN
+			    IF(NOT HasFilter, [Baseline - Siswa per Kelas], COALESCE(SelectedParam, RangeVal))
+		formatString: 0.0
+		displayFolder: 03. What-If Simulation
+		lineageTag: 8255aa4e-d515-5719-94f2-7139351b6e9c
+
+	measure 'Input - APS 16-18 (%)' =
+			VAR HasFilter = ISFILTERED('p_APS1618'[p_APS1618])
+			VAR SelectedParam = 'p_APS1618'[p_APS1618 Value]
+			VAR RangeVal =
+			    IF(
+			        MIN('p_APS1618'[p_APS1618]) > CALCULATE(MIN('p_APS1618'[p_APS1618]), ALL('p_APS1618')),
+			        MIN('p_APS1618'[p_APS1618]),
+			        MAX('p_APS1618'[p_APS1618])
+			    )
+			RETURN
+			    IF(NOT HasFilter, [Baseline - APS 16-18 (%)], COALESCE(SelectedParam, RangeVal))
+		formatString: 0.0"%"
+		displayFolder: 03. What-If Simulation
+		lineageTag: 7d2b6140-840b-5d5d-b1f3-43c5877c0852
+
+	measure 'Simulasi - Indeks Baseline (Model)' =
+			27.739809670879
+			+ (0.214493143215 * [Baseline - Air Bersih (%)])
+			+ (0.034203216242 * [Baseline - Ruang Kelas Baik (%)])
+			+ (0.014847715379 * [Baseline - Akses Internet (%)])
+			+ (-0.414970383007 * [Baseline - Siswa per Kelas])
+			+ (0.375709876795 * [Baseline - APS 16-18 (%)])
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: da2c0d2c-8825-5823-8eea-2ae90bdeff82
+
+	measure 'Simulasi - Indeks Prediksi' =
+			VAR RawPred =
+			    27.739809670879
+			    + (0.214493143215 * [Input - Air Bersih (%)])
+			    + (0.034203216242 * [Input - Ruang Kelas Baik (%)])
+			    + (0.014847715379 * [Input - Akses Internet (%)])
+			    + (-0.414970383007 * [Input - Siswa per Kelas])
+			    + (0.375709876795 * [Input - APS 16-18 (%)])
+			RETURN MIN(100, MAX(0, RawPred))
+		formatString: 0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: aa138b0a-6dd4-52cd-8012-0a0848336e30
+
+	measure 'Simulasi - Perubahan Poin' = [Simulasi - Indeks Prediksi] - [Simulasi - Indeks Baseline (Model)]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 12350236-0663-56ef-aadf-f693aa418c57
+
+	measure 'Simulasi - Perubahan Persen' = DIVIDE([Simulasi - Perubahan Poin], [Simulasi - Indeks Baseline (Model)], 0)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 03. What-If Simulation
+		lineageTag: 4fd98319-6c8f-5ffa-b958-6e2ea096c134
+
+	measure 'Simulasi - Kontribusi Infrastruktur' =
+			(0.214493143215 * ([Input - Air Bersih (%)] - [Baseline - Air Bersih (%)]))
+			+ (0.034203216242 * ([Input - Ruang Kelas Baik (%)] - [Baseline - Ruang Kelas Baik (%)]))
+			+ (0.014847715379 * ([Input - Akses Internet (%)] - [Baseline - Akses Internet (%)]))
+			+ (-0.414970383007 * ([Input - Siswa per Kelas] - [Baseline - Siswa per Kelas]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: b0985443-2566-5036-95a7-7a33d1398155
+
+	measure 'Simulasi - Kontribusi Partisipasi APS' = 0.375709876795 * ([Input - APS 16-18 (%)] - [Baseline - APS 16-18 (%)])
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 587071f6-9924-542f-afe7-9d707da2dc95
+
+	measure 'Simulasi - Profil Baseline Label' =
+			IF(HASONEVALUE(Education[provinsi]),
+			   "Provinsi: " & SELECTEDVALUE(Education[provinsi]) & " (Aktual: " & FORMAT([Indeks Pendidikan Rerata], "0.00") & ")",
+			   "Nasional (Rerata 32 Prov 2023)")
+		displayFolder: 03. What-If Simulation
+		lineageTag: cc4deb9c-ef08-5f9c-94ee-a869945b3c12
+
+	measure 'Simulasi Chart - Baseline' =
+			SWITCH(
+			    SELECTEDVALUE(Simulasi_Indikator[urutan]),
+			    1, [Baseline - Air Bersih (%)],
+			    2, [Baseline - APS 16-18 (%)],
+			    3, [Baseline - Akses Internet (%)],
+			    4, [Baseline - Ruang Kelas Baik (%)],
+			    5, [Baseline - Siswa per Kelas]
+			)
+		formatString: 0.0
+		displayFolder: 03. What-If Simulation
+		lineageTag: dcca556d-91d3-5b24-aa09-8fac548ebb91
+
+	measure 'Simulasi Chart - Simulasi Aktif' =
+			SWITCH(
+			    SELECTEDVALUE(Simulasi_Indikator[urutan]),
+			    1, [Input - Air Bersih (%)],
+			    2, [Input - APS 16-18 (%)],
+			    3, [Input - Akses Internet (%)],
+			    4, [Input - Ruang Kelas Baik (%)],
+			    5, [Input - Siswa per Kelas]
+			)
+		formatString: 0.0
+		displayFolder: 03. What-If Simulation
+		lineageTag: dcc1587d-3967-52d1-a45e-25441147672e
+
+	measure 'Simulasi Chart - Perubahan Indikator' = [Simulasi Chart - Simulasi Aktif] - [Simulasi Chart - Baseline]
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 03. What-If Simulation
+		lineageTag: 6f17491e-1985-545d-8fe8-d63518f004bf
+
+	measure 'Simulasi Chart - Kontribusi Indeks (Poin)' =
+			SWITCH(
+			    SELECTEDVALUE(Simulasi_Indikator[urutan]),
+			    1, 0.214493143215 * ([Input - Air Bersih (%)] - [Baseline - Air Bersih (%)]),
+			    2, 0.375709876795 * ([Input - APS 16-18 (%)] - [Baseline - APS 16-18 (%)]),
+			    3, 0.014847715379 * ([Input - Akses Internet (%)] - [Baseline - Akses Internet (%)]),
+			    4, 0.034203216242 * ([Input - Ruang Kelas Baik (%)] - [Baseline - Ruang Kelas Baik (%)]),
+			    5, -0.414970383007 * ([Input - Siswa per Kelas] - [Baseline - Siswa per Kelas])
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 03. What-If Simulation
+		lineageTag: 32ea94c3-967b-5fc5-8955-800dc07fe5b5
+
+	measure 'Simulasi - Sublabel Dekomposisi' =
+			"Infra Murni: " & FORMAT([Simulasi - Kontribusi Infrastruktur], "+0.00;-0.00;0.00") &
+			" | APS 16-18: " & FORMAT([Simulasi - Kontribusi Partisipasi APS], "+0.00;-0.00;0.00")
+		displayFolder: 03. What-If Simulation
+		lineageTag: fae2c121-68eb-55b9-8e85-70db510a80f1
+
+	measure 'Simulasi - Sublabel Akurasi' = "Ridge α=8.0 | LOOCV R²=0.601 | MAE ±2.12"
+		displayFolder: 03. What-If Simulation
+		lineageTag: c5eb8c07-591f-5503-84cd-06eaa14eee89
+
+	measure 'Simulasi - Sublabel Non-Kausal' = "LOOCV R²=0.601 | Estimasi Korelasional (Non-Kausal)"
+		displayFolder: 03. What-If Simulation
+		lineageTag: d28c5af0-f1c9-5b1e-8bb3-80f18f42ed21
+
+	measure 'Simulasi - Status Kelayakan' =
+			VAR ExtremeCount =
+			    IF([Input - Air Bersih (%)] < 78.9 || [Input - Air Bersih (%)] > 93.8, 1, 0) +
+			    IF([Input - Ruang Kelas Baik (%)] < 52.2 || [Input - Ruang Kelas Baik (%)] > 78.6, 1, 0) +
+			    IF([Input - Akses Internet (%)] < 55.5 || [Input - Akses Internet (%)] > 83.7, 1, 0) +
+			    IF([Input - Siswa per Kelas] < 24.2 || [Input - Siswa per Kelas] > 29.7, 1, 0) +
+			    IF([Input - APS 16-18 (%)] < 69.3 || [Input - APS 16-18 (%)] > 83.2, 1, 0)
+			RETURN
+			    IF(ExtremeCount = 0, "VALID — Realistis (Dalam Rentang P10–P90 Empiris)",
+			    IF(ExtremeCount <= 2, "WASPADA — " & ExtremeCount & " Indikator di Ekor Distribusi (<P10/>P90)",
+			       "PERINGATAN — " & ExtremeCount & " Indikator Ekstrem (Risiko Ekstrapolasi)"))
+		displayFolder: 03. What-If Simulation
+		lineageTag: e1aa48ca-0593-5b2f-8098-344cd502d007
+
+	measure 'Insight Page 2 - Skenario & Prediksi' =
+			VAR Profil = IF(HASONEVALUE(Education[provinsi]), SELECTEDVALUE(Education[provinsi]), "Nasional (Rerata 2023)")
+			VAR BaseP = [Simulasi - Indeks Baseline (Model)]
+			VAR SimP = [Simulasi - Indeks Prediksi]
+			VAR DeltaP = [Simulasi - Perubahan Poin]
+			VAR PctP = [Simulasi - Perubahan Persen]
+			VAR dInf = [Simulasi - Kontribusi Infrastruktur]
+			VAR dAps = [Simulasi - Kontribusi Partisipasi APS]
+			RETURN
+			    "SKENARIO AKTIF & HASIL PREDIKSI (" & Profil & ")" & UNICHAR(10) &
+			    "Model memprediksi Indeks Pendidikan berubah dari " & FORMAT(BaseP, "0.00") & " menjadi " &
+			    FORMAT(SimP, "0.00") & " (" & FORMAT(DeltaP, "+0.00;-0.00;0.00") & " poin / " &
+			    FORMAT(PctP, "+0.0%;-0.0%;0.0%") & "). Kontribusi murni 4 indikator infrastruktur adalah " &
+			    FORMAT(dInf, "+0.00;-0.00;0.00") & " poin, sedangkan partisipasi APS 16–18 menyumbang " &
+			    FORMAT(dAps, "+0.00;-0.00;0.00") & " poin. Status: " & [Simulasi - Status Kelayakan] & "."
+		displayFolder: 04. Dynamic Insights Page 2
+		lineageTag: fbb4ae02-99b1-5e71-bb6f-3ec0e57f31fb
+
+	measure 'Insight Page 2 - Prioritas Evaluasi' =
+			"PRIORITAS EVALUASI BERBASIS SENSITIVITAS MODEL" & UNICHAR(10) &
+			"Pada kelompok infrastruktur murni, peningkatan Akses Air Bersih (+1 SD = +1,46 poin) dan penurunan Kepadatan Kelas (-1 SD = +1,00 poin) menghasilkan sensitivitas prediksi tertinggi, disusul Ruang Kelas Baik (+0,36) dan Internet (+0,18). Paket terpadu Kuartil Atas (P75) menghasilkan proyeksi +3,44 poin (+1,96 dari infrastruktur murni), dan skenario akselerasi Papua menuju rerata nasional memproyeksikan +6,20 poin dari infrastruktur saja."
+		displayFolder: 04. Dynamic Insights Page 2
+		lineageTag: 4be1124d-a88d-599d-a75a-03580036ebd2
+
+	measure 'Insight Page 2 - Batasan Metodologis' =
+			"BATASAN INTERPRETASI (WAJIB DIPERHATIKAN)" & UNICHAR(10) &
+			"1) Hasil ini adalah simulasi prediktif korelasional Ridge Regression (n=32 provinsi, LOOCV R²=0,601, MAE=2,12), BUKAN bukti efek kausal. 2) APS 16–18 dekat secara definisi dengan HLS sehingga dipisahkan dari infrastruktur murni (Model Infrastruktur Murni R²=0,176 untuk Indeks Pendidikan, namun mencapai R²=0,380 untuk Penyelesaian SMA). 3) Komponen RLS (usia 25+) bersifat historis sehingga perubahan fasilitas berdampak jangka panjang."
+		displayFolder: 04. Dynamic Insights Page 2
+		lineageTag: 6347874e-0977-573b-a0bb-44dc735e451e
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 490f16bd-b1d0-516e-85e1-5b46fb6cd78d
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 1)
+

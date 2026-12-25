@@ -1,0 +1,25 @@
+table p_Internet
+	lineageTag: 468e862d-9545-5f52-b0ef-f4850f004197
+
+	measure 'p_Internet Value' = SELECTEDVALUE('p_Internet'[p_Internet])
+		formatString: 0.0"%"
+		lineageTag: 59af43bd-e063-5e98-97fc-df0a99392440
+
+	column p_Internet
+		dataType: double
+		formatString: 0.0"%"
+		lineageTag: 2a02ba49-fb2d-5d92-99f7-ee5a9240b17f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition p_Internet = calculated
+		mode: import
+		source = GENERATESERIES(33.0, 92.5, 0.5)
+

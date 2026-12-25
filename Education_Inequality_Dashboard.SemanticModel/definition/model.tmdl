@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Education", "BPS_34Provinsi", "KabKota_2023", "Analytics_Correlations", "Analytics_Regional", "Analytics_KBI_KTI", "Analytics_ModelBenchmark", "Analytics_FeatureImportance", "Analytics_WhatIfScenarios"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Education
+ref table BPS_34Provinsi
+ref table KabKota_2023
+ref table Analytics_Correlations
+ref table Analytics_Regional
+ref table Analytics_KBI_KTI
+ref table Analytics_ModelBenchmark
+ref table Analytics_FeatureImportance
+ref table Analytics_WhatIfScenarios
+ref table p_AirBersih
+ref table p_RuangKelasBaik
+ref table p_Internet
+ref table p_SiswaPerKelas
+ref table p_APS1618
+ref table Simulasi_Indikator
+ref table _Measures
+
+ref cultureInfo en-US
+

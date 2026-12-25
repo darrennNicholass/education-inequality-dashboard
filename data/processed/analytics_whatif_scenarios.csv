@@ -1,0 +1,10 @@
+urutan,skenario,kategori_skenario,basis_profil,deskripsi_intervensi,baseline_prediksi,simulasi_prediksi,perubahan_poin,perubahan_persen,kontribusi_infrastruktur,kontribusi_partisipasi_aps,jarak_mahalanobis,status_kelayakan
+1,"1. Akses Air Bersih (+1 SD / +6,8 pp)",Tunggal - Infrastruktur,Nasional (Rata-Rata 2023),"Meningkatkan ketersediaan air bersih sekolah dari 87,2% ke 94,0%",66.71,68.17,1.46,2.19,1.46,0.0,1.71,Realistis
+2,"2. Kurangi Kepadatan Kelas (-1 SD / -2,4 siswa)",Tunggal - Infrastruktur,Nasional (Rata-Rata 2023),"Menurunkan rasio siswa/ruang kelas dari 27,3 ke 24,9 siswa",66.71,67.72,1.0,1.51,1.0,0.0,1.14,Realistis
+3,"3. Rehabilitasi Ruang Kelas Baik (+1 SD / +10,5 pp)",Tunggal - Infrastruktur,Nasional (Rata-Rata 2023),"Meningkatkan ruang kelas SMA baik dari 64,1% ke 74,7%",66.71,67.07,0.36,0.54,0.36,0.0,1.37,Realistis
+4,"4. Perluasan Akses Internet (+1 SD / +11,9 pp)",Tunggal - Infrastruktur,Nasional (Rata-Rata 2023),"Meningkatkan akses internet peserta didik dari 73,5% ke 85,4%",66.71,66.89,0.18,0.27,0.18,0.0,1.86,Realistis
+5,"5. Partisipasi APS 16-18 (+1 SD / +5,8 pp)",Tunggal - Partisipasi,Nasional (Rata-Rata 2023),"Meningkatkan APS 16-18 dari 75,4% ke 81,2% (catatan: dekat definisi HLS)",66.71,68.91,2.19,3.29,0.0,2.19,1.05,Realistis
+6,6. Paket Infrastruktur Kuartil Atas (P75),Kombinasi - Infrastruktur,Nasional (Rata-Rata 2023),"Air bersih 92.4%, Ruang baik 71.1%, Internet 81.2%, Siswa/kelas 26.1",66.71,68.67,1.96,2.93,1.96,0.0,1.21,Realistis
+7,7. Paket Terpadu Infra + APS Kuartil Atas (P75),Kombinasi - Terpadu,Nasional (Rata-Rata 2023),Seluruh 4 infrastruktur P75 + APS 16-18 ke 79.3%,66.71,70.15,3.44,5.15,1.96,1.48,1.27,Realistis
+8,8. Akselerasi Papua -> Rata-Rata Nasional (Infra),Studi Kasus - Papua,Papua (Baseline 2023),Mengejar ketertinggalan 4 indikator infrastruktur Papua menuju rata-rata nasional,56.29,62.49,6.2,11.02,6.2,0.0,2.02,Realistis
+9,9. Akselerasi Papua -> Rata-Rata Nasional (Terpadu),Studi Kasus - Papua,Papua (Baseline 2023),Mengejar 4 indikator infrastruktur + APS 16-18 Papua menuju rata-rata nasional,56.29,66.71,10.42,18.52,6.2,4.22,0.0,Realistis

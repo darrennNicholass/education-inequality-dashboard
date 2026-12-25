@@ -1,0 +1,25 @@
+table p_APS1618
+	lineageTag: fe69b500-2939-52a2-b6fe-778461cb8747
+
+	measure 'p_APS1618 Value' = SELECTEDVALUE('p_APS1618'[p_APS1618])
+		formatString: 0.0"%"
+		lineageTag: 2259921d-7fc8-5f5a-a079-1f3cfd7e5a24
+
+	column p_APS1618
+		dataType: double
+		formatString: 0.0"%"
+		lineageTag: e93d4d37-f2b5-54a4-8e0f-5f997b355621
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition p_APS1618 = calculated
+		mode: import
+		source = GENERATESERIES(64.0, 91.5, 0.5)
+

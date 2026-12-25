@@ -1,0 +1,177 @@
+table BPS_34Provinsi
+	lineageTag: 9609b575-36cb-5b87-bdea-15ab3f98e4ba
+
+	column hls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: fcf491f3-2847-5545-a03a-16af3fbf760f
+		summarizeBy: average
+		sourceColumn: hls_metode_baru
+
+	column provinsi
+		dataType: string
+		lineageTag: c01e3b01-a784-53b7-b6a0-431d846a5e12
+		summarizeBy: none
+		sourceColumn: provinsi
+
+	column rls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: a2e81e51-5760-5ceb-9cb8-4817807dc21a
+		summarizeBy: average
+		sourceColumn: rls_metode_baru
+
+	column hls_laki_laki
+		dataType: double
+		formatString: 0.00
+		lineageTag: 20b5ed5e-4d61-5535-98f2-934416266031
+		summarizeBy: average
+		sourceColumn: hls_laki_laki
+
+	column hls_perempuan
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6a4aca95-39ed-5a34-a332-d17f179eb62b
+		summarizeBy: average
+		sourceColumn: hls_perempuan
+
+	column apm_sd
+		dataType: double
+		formatString: 0.00
+		lineageTag: 10b8ff80-21e5-53ef-a534-0962ce945353
+		summarizeBy: average
+		sourceColumn: apm_sd
+
+	column apm_smp
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3e6310cb-7b05-5362-b2f4-e68db1323dce
+		summarizeBy: average
+		sourceColumn: apm_smp
+
+	column apm_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6b0040f2-7fa0-55dd-b446-1607297e3d84
+		summarizeBy: average
+		sourceColumn: apm_sma
+
+	column aps_7_12
+		dataType: double
+		formatString: 0.00
+		lineageTag: f0c0630a-1ec6-5d18-8cbe-f5cb5dd21ac5
+		summarizeBy: average
+		sourceColumn: aps_7_12
+
+	column aps_13_15
+		dataType: double
+		formatString: 0.00
+		lineageTag: a3321c2b-6d0b-558b-936d-50c00f5a47a1
+		summarizeBy: average
+		sourceColumn: aps_13_15
+
+	column aps_16_18
+		dataType: double
+		formatString: 0.00
+		lineageTag: e593373a-bd21-5812-b63e-860ea2d24eee
+		summarizeBy: average
+		sourceColumn: aps_16_18
+
+	column aps_19_23
+		dataType: double
+		formatString: 0.00
+		lineageTag: 59b0f135-a206-5e65-90d7-6dd7c5b6921c
+		summarizeBy: average
+		sourceColumn: aps_19_23
+
+	column rls_15plus
+		dataType: double
+		formatString: 0.00
+		lineageTag: d10f0ed9-921c-590d-9120-862098949865
+		summarizeBy: average
+		sourceColumn: rls_15plus
+
+	column tingkat_penyelesaian_sd
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9fad03a9-f1dc-56ca-9abb-b57b17446f42
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_sd
+
+	column tingkat_penyelesaian_smp
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0c223789-7be3-5821-8da8-aa967fb9f916
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_smp
+
+	column tingkat_penyelesaian_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: ed3762be-93df-5add-bbe2-18ca00744843
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_sma
+
+	column tahun
+		dataType: int64
+		lineageTag: f780fe85-14eb-5d0f-b4d2-cf27ba266f35
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column indeks_hls
+		dataType: double
+		formatString: 0.00
+		lineageTag: bcf4f933-08e2-50fd-9438-92fb98f0c444
+		summarizeBy: average
+		sourceColumn: indeks_hls
+
+	column indeks_rls
+		dataType: double
+		formatString: 0.00
+		lineageTag: d7d4daec-9c5e-5a07-bb53-00f92cc80543
+		summarizeBy: average
+		sourceColumn: indeks_rls
+
+	column indeks_pendidikan
+		dataType: double
+		formatString: 0.00
+		lineageTag: 479db8a2-d909-5a73-a00a-b56ae0f57bb1
+		summarizeBy: average
+		sourceColumn: indeks_pendidikan
+
+	column gap_gender_hls
+		dataType: double
+		formatString: 0.00
+		lineageTag: 2726a5ce-43bf-52cf-8b4a-fceba239d37c
+		summarizeBy: average
+		sourceColumn: gap_gender_hls
+
+	column wilayah
+		dataType: string
+		lineageTag: 7a6547c7-1083-5585-a055-2660eae3926b
+		summarizeBy: none
+		sourceColumn: wilayah
+
+	column kawasan
+		dataType: string
+		lineageTag: e31ab583-decf-516d-b164-b440eacf0dab
+		summarizeBy: none
+		sourceColumn: kawasan
+
+	column provinsi_geo
+		dataType: string
+		lineageTag: 38427c26-1170-524d-905c-8c5c79f90049
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: provinsi_geo
+
+	partition BPS_34Provinsi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\bps_2023_34provinsi.csv"),[Delimiter=",", Columns=24, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"hls_metode_baru", type number}, {"provinsi", type text}, {"rls_metode_baru", type number}, {"hls_laki_laki", type number}, {"hls_perempuan", type number}, {"apm_sd", type number}, {"apm_smp", type number}, {"apm_sma", type number}, {"aps_7_12", type number}, {"aps_13_15", type number}, {"aps_16_18", type number}, {"aps_19_23", type number}, {"rls_15plus", type number}, {"tingkat_penyelesaian_sd", type number}, {"tingkat_penyelesaian_smp", type number}, {"tingkat_penyelesaian_sma", type number}, {"tahun", Int64.Type}, {"indeks_hls", type number}, {"indeks_rls", type number}, {"indeks_pendidikan", type number}, {"gap_gender_hls", type number}, {"wilayah", type text}, {"kawasan", type text}, {"provinsi_geo", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

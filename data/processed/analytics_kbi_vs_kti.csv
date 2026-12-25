@@ -1,0 +1,11 @@
+indikator,kolom,rata_rata_kbi,rata_rata_kti,selisih_kbi_kti,welch_t_pvalue,mann_whitney_pvalue,signifikan_5pct
+Indeks Pendidikan,indeks_pendidikan,67.97,65.61,2.36,0.1333,0.1992,Tidak Signifikan
+Tingkat Penyelesaian SMA (%),tingkat_penyelesaian_sma,70.84,60.42,10.42,0.0039,0.0082,Signifikan
+Indeks Infrastruktur Komposit (%),indeks_infrastruktur_komposit,80.62,71.04,9.58,0.0006,0.0008,Signifikan
+Ketersediaan Toilet Layak (%),persentase_ketersediaan_toilet,83.09,72.09,11.0,0.0002,0.0003,Signifikan
+Akses Internet Peserta Didik (%),persentase_peserta_didik_5_24_mengakses_internet,78.97,68.66,10.31,0.0118,0.0174,Signifikan
+Ruang Kelas Kondisi Baik (%),persentase_ruang_kelas_sma_baik,69.36,59.55,9.8,0.0074,0.0052,Signifikan
+Ketersediaan Air Bersih (%),persentase_ketersediaan_air_bersih,91.07,83.84,7.22,0.0016,0.0017,Signifikan
+Guru per 100 Siswa SMA,guru_per_100_siswa_sma,6.97,7.71,-0.74,0.0705,0.0192,Signifikan
+Siswa per Ruang Kelas,rasio_siswa_per_ruang_kelas_sma,28.21,26.57,1.65,0.0638,0.0453,Signifikan
+APS Usia 16-18 (%),aps_usia_16_18_persen,76.81,74.13,2.68,0.2167,0.3451,Tidak Signifikan

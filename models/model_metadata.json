@@ -1,0 +1,132 @@
+{
+  "model_name": "Ridge Regression (alpha=8.0) — Model D-Clean (4 Core Infrastructure + APS 16-18)",
+  "pure_infra_model_name": "Ridge Regression (alpha=10.0) — Model B+ (6 Pure Infrastructure Features)",
+  "target": "indeks_pendidikan",
+  "year": 2023,
+  "n_provinces": 32,
+  "dropped_provinces_note": "Kepulauan Bangka Belitung dan Kepulauan Riau tidak tersedia dalam tabel infrastruktur PBIX asli karena kesalahan inner join nama provinsi sebelum ekspor; keduanya dipulihkan pada bps_2023_34provinsi.csv dari CSV BPS mentah.",
+  "features": [
+    "persentase_ketersediaan_air_bersih",
+    "persentase_ruang_kelas_sma_baik",
+    "persentase_peserta_didik_5_24_mengakses_internet",
+    "rasio_siswa_per_ruang_kelas_sma",
+    "aps_usia_16_18_persen"
+  ],
+  "formula_linear_exact": {
+    "intercept": 27.739809670878522,
+    "coefficients_raw_unit": {
+      "persentase_ketersediaan_air_bersih": 0.2144931432146899,
+      "persentase_ruang_kelas_sma_baik": 0.03420321624177214,
+      "persentase_peserta_didik_5_24_mengakses_internet": 0.01484771537927075,
+      "rasio_siswa_per_ruang_kelas_sma": -0.41497038300735634,
+      "aps_usia_16_18_persen": 0.37570987679477424
+    },
+    "coefficients_standardized": {
+      "persentase_ketersediaan_air_bersih": 1.4588028865440066,
+      "persentase_ruang_kelas_sma_baik": 0.3606871294278009,
+      "persentase_peserta_didik_5_24_mengakses_internet": 0.17715766108950212,
+      "rasio_siswa_per_ruang_kelas_sma": -1.0043363520445854,
+      "aps_usia_16_18_persen": 2.194991495452486
+    },
+    "scaler_mean": {
+      "persentase_ketersediaan_air_bersih": 87.2296875,
+      "persentase_ruang_kelas_sma_baik": 64.1490625,
+      "persentase_peserta_didik_5_24_mengakses_internet": 73.4909375,
+      "rasio_siswa_per_ruang_kelas_sma": 27.337656250000002,
+      "aps_usia_16_18_persen": 75.38562499999999
+    },
+    "scaler_std": {
+      "persentase_ketersediaan_air_bersih": 6.801163266481976,
+      "persentase_ruang_kelas_sma_baik": 10.545415579582142,
+      "persentase_peserta_didik_5_24_mengakses_internet": 11.931644469480885,
+      "rasio_siswa_per_ruang_kelas_sma": 2.4202603201847808,
+      "aps_usia_16_18_persen": 5.842251244971839
+    }
+  },
+  "validation_metrics": {
+    "primary_model_D_clean": {
+      "train_r2": 0.7176,
+      "loocv_r2": 0.6009,
+      "loocv_r2_no_papua": 0.4631,
+      "loocv_mae": 2.123,
+      "loocv_rmse": 2.748,
+      "spatial_cv_r2": 0.6198,
+      "spatial_cv_rmse": 2.682
+    },
+    "pure_infra_model_B_plus": {
+      "loocv_r2": 0.1755,
+      "loocv_mae": 3.2773,
+      "loocv_rmse": 3.9497
+    },
+    "pure_infra_sma_completion": {
+      "loocv_r2": 0.3804,
+      "loocv_mae": 6.1996,
+      "loocv_rmse": 8.3239
+    }
+  },
+  "baseline_profile_2023": {
+    "persentase_ketersediaan_air_bersih": 87.2296875,
+    "persentase_ruang_kelas_sma_baik": 64.1490625,
+    "persentase_peserta_didik_5_24_mengakses_internet": 73.4909375,
+    "rasio_siswa_per_ruang_kelas_sma": 27.337656250000002,
+    "aps_usia_16_18_persen": 75.38562499999999
+  },
+  "baseline_prediction_2023": 66.7141,
+  "ranges_2023": {
+    "persentase_ketersediaan_air_bersih": {
+      "min": 65.63,
+      "p10": 78.893,
+      "mean": 87.2297,
+      "median": 87.78,
+      "p75": 92.3925,
+      "p90": 93.847,
+      "max": 97.76
+    },
+    "persentase_ruang_kelas_sma_baik": {
+      "min": 43.12,
+      "p10": 52.174,
+      "mean": 64.1491,
+      "median": 63.835,
+      "p75": 71.07,
+      "p90": 78.628,
+      "max": 91.8
+    },
+    "persentase_peserta_didik_5_24_mengakses_internet": {
+      "min": 32.91,
+      "p10": 55.542,
+      "mean": 73.4909,
+      "median": 76.69,
+      "p75": 81.225,
+      "p90": 83.688,
+      "max": 92.44
+    },
+    "rasio_siswa_per_ruang_kelas_sma": {
+      "min": 20.5953,
+      "p10": 24.2164,
+      "mean": 27.3377,
+      "median": 27.7535,
+      "p75": 28.8381,
+      "p90": 29.7182,
+      "max": 32.14
+    },
+    "aps_usia_16_18_persen": {
+      "min": 64.15,
+      "p10": 69.289,
+      "mean": 75.3856,
+      "median": 74.575,
+      "p75": 79.33,
+      "p90": 83.219,
+      "max": 91.17
+    }
+  },
+  "plausibility_thresholds": {
+    "mahalanobis_p95": 3.1563,
+    "mahalanobis_max": 3.971
+  },
+  "methodological_caveats": [
+    "Hasil What-If Simulation adalah estimasi prediktif korelasional berbasis Ridge Regression (n=32 provinsi, 2023), BUKAN bukti dampak kausal intervensi.",
+    "APS Usia 16-18 memiliki kedekatan definisional dengan komponen HLS dalam Indeks Pendidikan sehingga kontribusinya dipisahkan secara eksplisit dari 4 indikator infrastruktur murni.",
+    "Indeks Pendidikan terdiri dari 50% RLS (penduduk 25+ yang bersifat historis) dan 50% HLS, sehingga perubahan infrastruktur SMA tidak secara instan mengubah RLS.",
+    "Korelasi infrastruktur terhadap Indeks Pendidikan sangat dipengaruhi outlier ekstrem Papua; sensitivitas tanpa Papua dilaporkan secara transparan."
+  ]
+}

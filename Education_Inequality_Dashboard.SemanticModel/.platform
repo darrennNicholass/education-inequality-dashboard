@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Education_Inequality_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "67007e1f-5abe-5819-880f-794ce13691b4"
+  }
+}

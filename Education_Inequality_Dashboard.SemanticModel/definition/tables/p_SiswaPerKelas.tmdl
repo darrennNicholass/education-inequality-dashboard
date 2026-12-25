@@ -1,0 +1,25 @@
+table p_SiswaPerKelas
+	lineageTag: 06b1a710-ec0f-5b36-ae85-1efcbbc4510b
+
+	measure 'p_SiswaPerKelas Value' = SELECTEDVALUE('p_SiswaPerKelas'[p_SiswaPerKelas])
+		formatString: 0.0
+		lineageTag: 6c7fedc8-553f-5a48-80a7-27612a17e0bb
+
+	column p_SiswaPerKelas
+		dataType: double
+		formatString: 0.0
+		lineageTag: 19241c44-5019-5b14-9b4f-95c32a48ccf7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition p_SiswaPerKelas = calculated
+		mode: import
+		source = GENERATESERIES(20.6, 32.2, 0.2)
+

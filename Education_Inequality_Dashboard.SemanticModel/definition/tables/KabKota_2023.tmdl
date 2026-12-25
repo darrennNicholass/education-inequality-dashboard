@@ -1,0 +1,52 @@
+table KabKota_2023
+	lineageTag: e8cf0253-31a5-5280-88b2-7d3bcef0f4d2
+
+	column provinsi
+		dataType: string
+		lineageTag: 425a4e94-05f7-540a-924b-60ff33c77c71
+		summarizeBy: none
+		sourceColumn: provinsi
+
+	column kabupaten_kota
+		dataType: string
+		lineageTag: 88c4558a-cade-5f70-a19b-772550e69171
+		summarizeBy: none
+		sourceColumn: kabupaten_kota
+
+	column hls_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: d8008e1c-03fd-53b3-a337-245b25d51d94
+		summarizeBy: average
+		sourceColumn: hls_2023
+
+	column rls_2023
+		dataType: double
+		formatString: 0.00
+		lineageTag: d6136fa3-c4e7-5f15-a0bc-6e8c188d2e13
+		summarizeBy: average
+		sourceColumn: rls_2023
+
+	column indeks_pendidikan_kk
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1e1993d0-3c00-55d8-8f45-b170bdbba930
+		summarizeBy: average
+		sourceColumn: indeks_pendidikan_kk
+
+	column wilayah
+		dataType: string
+		lineageTag: 5a4a3dca-263d-5839-b08a-5ee87cc881e5
+		summarizeBy: none
+		sourceColumn: wilayah
+
+	partition KabKota_2023 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\kabkota_2023_gap.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"provinsi", type text}, {"kabupaten_kota", type text}, {"hls_2023", type number}, {"rls_2023", type number}, {"indeks_pendidikan_kk", type number}, {"wilayah", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

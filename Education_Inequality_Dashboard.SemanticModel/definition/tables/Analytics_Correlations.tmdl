@@ -1,0 +1,120 @@
+table Analytics_Correlations
+	lineageTag: 97d404d9-d30b-5885-a72e-851085144aac
+
+	column kolom
+		dataType: string
+		lineageTag: 6cb8f772-0f81-54c6-a165-a5cc71c36763
+		summarizeBy: none
+		sourceColumn: kolom
+
+	column indikator
+		dataType: string
+		lineageTag: a0cb7cbd-005b-5ef1-87dc-c9478f3a4d19
+		summarizeBy: none
+		sourceColumn: indikator
+
+	column kategori
+		dataType: string
+		lineageTag: 7e1052d5-cbd5-5734-b68b-4e5aae94f2e2
+		summarizeBy: none
+		sourceColumn: kategori
+
+	column pearson_r_edu
+		dataType: double
+		formatString: 0.00
+		lineageTag: a5b75a01-9d78-596e-a20a-70bc5182a021
+		summarizeBy: average
+		sourceColumn: pearson_r_edu
+
+	column pearson_p_edu
+		dataType: double
+		formatString: 0.00
+		lineageTag: 19c4ed61-9d95-5e36-a80e-8576bf2efd45
+		summarizeBy: average
+		sourceColumn: pearson_p_edu
+
+	column spearman_rho_edu
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9d962b9a-0e6d-5fb8-813e-c9dc2968b290
+		summarizeBy: average
+		sourceColumn: spearman_rho_edu
+
+	column spearman_p_edu
+		dataType: double
+		formatString: 0.00
+		lineageTag: 09d1693b-8e4e-5145-9f53-f667b74efce1
+		summarizeBy: average
+		sourceColumn: spearman_p_edu
+
+	column pearson_r_tanpa_papua
+		dataType: double
+		formatString: 0.00
+		lineageTag: e96bc85c-4058-54c9-9f6e-cd24d0449b69
+		summarizeBy: average
+		sourceColumn: pearson_r_tanpa_papua
+
+	column pearson_p_tanpa_papua
+		dataType: double
+		formatString: 0.00
+		lineageTag: dbe53260-9202-57a1-a996-c89305c50b7d
+		summarizeBy: average
+		sourceColumn: pearson_p_tanpa_papua
+
+	column spearman_rho_tanpa_papua
+		dataType: double
+		formatString: 0.00
+		lineageTag: b5c99041-4db7-5097-b469-cb7e2d331512
+		summarizeBy: average
+		sourceColumn: spearman_rho_tanpa_papua
+
+	column pearson_r_sma_completion
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4da008d4-185c-5595-8623-cbf2b6fc4d58
+		summarizeBy: average
+		sourceColumn: pearson_r_sma_completion
+
+	column pearson_p_sma_completion
+		dataType: double
+		formatString: 0.00
+		lineageTag: b215599f-73ce-516e-b6bd-355717d87a85
+		summarizeBy: average
+		sourceColumn: pearson_p_sma_completion
+
+	column pearson_r_hls
+		dataType: double
+		formatString: 0.00
+		lineageTag: c6c98a6e-4ca7-52c5-95c0-a7c0de724a90
+		summarizeBy: average
+		sourceColumn: pearson_r_hls
+
+	column pearson_r_rls
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6d715593-11ea-5786-a8a9-690ae75eca5a
+		summarizeBy: average
+		sourceColumn: pearson_r_rls
+
+	column signifikan_pearson_5pct
+		dataType: string
+		lineageTag: 1f903772-06c0-5cbe-aa37-050b91632c0d
+		summarizeBy: none
+		sourceColumn: signifikan_pearson_5pct
+
+	column signifikan_tanpa_papua_5pct
+		dataType: string
+		lineageTag: 7c0da942-14e6-50e1-946a-e44380d249bc
+		summarizeBy: none
+		sourceColumn: signifikan_tanpa_papua_5pct
+
+	partition Analytics_Correlations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\analytics_correlations.csv"),[Delimiter=",", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"kolom", type text}, {"indikator", type text}, {"kategori", type text}, {"pearson_r_edu", type number}, {"pearson_p_edu", type number}, {"spearman_rho_edu", type number}, {"spearman_p_edu", type number}, {"pearson_r_tanpa_papua", type number}, {"pearson_p_tanpa_papua", type number}, {"spearman_rho_tanpa_papua", type number}, {"pearson_r_sma_completion", type number}, {"pearson_p_sma_completion", type number}, {"pearson_r_hls", type number}, {"pearson_r_rls", type number}, {"signifikan_pearson_5pct", type text}, {"signifikan_tanpa_papua_5pct", type text}}, "en-US")
+				in
+				    #"Changed Type"
+

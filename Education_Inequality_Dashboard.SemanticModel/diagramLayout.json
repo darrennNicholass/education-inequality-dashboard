@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 568,
+            "y": 25
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "3b0117fa-091a-5e4b-9b97-0a5e47fcaefc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 25
+          },
+          "nodeIndex": "Analytics_Correlations",
+          "nodeLineageTag": "97d404d9-d30b-5885-a72e-851085144aac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 25
+          },
+          "nodeIndex": "Analytics_FeatureImportance",
+          "nodeLineageTag": "eb6addf0-0268-59e5-8d37-f80e4dd3f282",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 39
+          },
+          "nodeIndex": "Analytics_KBI_KTI",
+          "nodeLineageTag": "9b504ee7-4ae8-5400-ae2a-951c1d4ef061",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 25
+          },
+          "nodeIndex": "Analytics_ModelBenchmark",
+          "nodeLineageTag": "4ac34ce9-5f52-5d0e-9dc1-4da55d4508b8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 25
+          },
+          "nodeIndex": "Analytics_Regional",
+          "nodeLineageTag": "192485dc-4154-56e1-80ea-73586bf7878a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 25
+          },
+          "nodeIndex": "Analytics_WhatIfScenarios",
+          "nodeLineageTag": "2372ba44-a3e8-567e-97de-7c0a695b25e0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 25
+          },
+          "nodeIndex": "BPS_34Provinsi",
+          "nodeLineageTag": "9609b575-36cb-5b87-bdea-15ab3f98e4ba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334,
+            "y": -25
+          },
+          "nodeIndex": "Education",
+          "nodeLineageTag": "04042093-bc17-55fd-89cc-efc3de753c2e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 13
+          },
+          "nodeIndex": "KabKota_2023",
+          "nodeLineageTag": "e8cf0253-31a5-5280-88b2-7d3bcef0f4d2",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 63
+          },
+          "nodeIndex": "p_AirBersih",
+          "nodeLineageTag": "e9ec25a9-beb7-5c05-bf8c-924852f1b10f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 63
+          },
+          "nodeIndex": "p_APS1618",
+          "nodeLineageTag": "fe69b500-2939-52a2-b6fe-778461cb8747",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 63
+          },
+          "nodeIndex": "p_Internet",
+          "nodeLineageTag": "468e862d-9545-5f52-b0ef-f4850f004197",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 63
+          },
+          "nodeIndex": "p_RuangKelasBaik",
+          "nodeLineageTag": "8620a0e1-4e2a-57c9-8479-4fed82b92ad9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 63
+          },
+          "nodeIndex": "p_SiswaPerKelas",
+          "nodeLineageTag": "06b1a710-ec0f-5b36-ae85-1efcbbc4510b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260,
+            "y": 111
+          },
+          "nodeIndex": "Simulasi_Indikator",
+          "nodeLineageTag": "2ee62ee6-98be-509d-bdce-e538c52999ae",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

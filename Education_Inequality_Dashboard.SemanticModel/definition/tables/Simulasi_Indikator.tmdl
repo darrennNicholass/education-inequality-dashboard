@@ -1,0 +1,21 @@
+table Simulasi_Indikator
+	lineageTag: 2ee62ee6-98be-509d-bdce-e538c52999ae
+
+	column urutan
+		dataType: int64
+		formatString: 0
+		lineageTag: 1346de51-f181-565d-ae1d-3eeb338d3509
+		summarizeBy: none
+		sourceColumn: [urutan]
+
+	column indikator
+		dataType: string
+		lineageTag: 334ed234-d2ad-519e-922c-8ff3798db542
+		summarizeBy: none
+		sourceColumn: [indikator]
+		sortByColumn: urutan
+
+	partition Simulasi_Indikator = calculated
+		mode: import
+		source = UNION(ROW("urutan", 1, "indikator", "Akses Air Bersih (%)"), ROW("urutan", 2, "indikator", "APS Usia 16-18 (%)"), ROW("urutan", 3, "indikator", "Akses Internet Siswa (%)"), ROW("urutan", 4, "indikator", "Ruang Kelas Baik (%)"), ROW("urutan", 5, "indikator", "Siswa per Ruang Kelas"))
+

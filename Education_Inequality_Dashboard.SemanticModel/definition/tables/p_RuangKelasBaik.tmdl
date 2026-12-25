@@ -1,0 +1,25 @@
+table p_RuangKelasBaik
+	lineageTag: 8620a0e1-4e2a-57c9-8479-4fed82b92ad9
+
+	measure 'p_RuangKelasBaik Value' = SELECTEDVALUE('p_RuangKelasBaik'[p_RuangKelasBaik])
+		formatString: 0.0"%"
+		lineageTag: c0754cde-5da7-556d-9706-9ad40d855d5c
+
+	column p_RuangKelasBaik
+		dataType: double
+		formatString: 0.0"%"
+		lineageTag: 6751d5c8-eb08-5d07-a39e-bc6dff3ab88e
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition p_RuangKelasBaik = calculated
+		mode: import
+		source = GENERATESERIES(43.0, 92.0, 0.5)
+

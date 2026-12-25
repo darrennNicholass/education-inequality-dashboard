@@ -1,0 +1,25 @@
+table p_AirBersih
+	lineageTag: e9ec25a9-beb7-5c05-bf8c-924852f1b10f
+
+	measure 'p_AirBersih Value' = SELECTEDVALUE('p_AirBersih'[p_AirBersih])
+		formatString: 0.0"%"
+		lineageTag: 95bf98b9-a8cc-5dd1-96da-eaf07dee446d
+
+	column p_AirBersih
+		dataType: double
+		formatString: 0.0"%"
+		lineageTag: 11cf49ec-5df6-5ddd-9c35-836d7ee395a1
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition p_AirBersih = calculated
+		mode: import
+		source = GENERATESERIES(65.5, 98.0, 0.5)
+

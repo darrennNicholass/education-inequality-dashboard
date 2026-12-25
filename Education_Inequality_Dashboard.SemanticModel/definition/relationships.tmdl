@@ -1,0 +1,4 @@
+relationship 4abea3b1-7a98-52e1-881f-a3f38cc0f48e
+	fromColumn: KabKota_2023.provinsi
+	toColumn: Education.provinsi
+

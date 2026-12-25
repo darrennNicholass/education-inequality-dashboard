@@ -1,0 +1,408 @@
+table Education
+	lineageTag: 04042093-bc17-55fd-89cc-efc3de753c2e
+
+	column provinsi
+		dataType: string
+		lineageTag: 08859323-a28e-5401-8a3c-2b179dd98027
+		summarizeBy: none
+		sourceColumn: provinsi
+
+	column tahun
+		dataType: int64
+		lineageTag: 7b2521d7-744e-595e-af56-c62e7b88d4ed
+		summarizeBy: none
+		sourceColumn: tahun
+
+	column persentase_ruang_kelas_sma_baik
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4be8ff94-7da3-5bda-90ac-15f268b65f3a
+		summarizeBy: average
+		sourceColumn: persentase_ruang_kelas_sma_baik
+
+	column guru_per_100_siswa_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6f560d55-fadc-5f26-ac35-cba07020ccf2
+		summarizeBy: average
+		sourceColumn: guru_per_100_siswa_sma
+
+	column persentase_peserta_didik_5_24_mengakses_internet
+		dataType: double
+		formatString: 0.00
+		lineageTag: bc07f788-3bbe-516e-93c5-a750a6c919e2
+		summarizeBy: average
+		sourceColumn: persentase_peserta_didik_5_24_mengakses_internet
+
+	column rasio_siswa_per_ruang_kelas_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 19827665-80ad-5460-b5f3-76ce654a4d41
+		summarizeBy: average
+		sourceColumn: rasio_siswa_per_ruang_kelas_sma
+
+	column aps_usia_16_18_persen
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4856602a-f18b-5d3f-b728-fdb8d73adcdd
+		summarizeBy: average
+		sourceColumn: aps_usia_16_18_persen
+
+	column indeks_pendidikan
+		dataType: double
+		formatString: 0.00
+		lineageTag: 56020145-268f-5ebd-a1da-a5d8421f55ec
+		summarizeBy: average
+		sourceColumn: indeks_pendidikan
+
+	column hls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: cc830963-4868-5e28-97a5-d266e1b2a649
+		summarizeBy: average
+		sourceColumn: hls_metode_baru
+
+	column rls_metode_baru
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5bfd9377-f04d-532e-a709-d9a8102b6f2f
+		summarizeBy: average
+		sourceColumn: rls_metode_baru
+
+	column hls_laki_laki
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9dffccff-ef6d-5cbd-a179-5f49b239e7d7
+		summarizeBy: average
+		sourceColumn: hls_laki_laki
+
+	column hls_perempuan
+		dataType: double
+		formatString: 0.00
+		lineageTag: f2703be5-5895-58a3-8fe2-63d9a35a0fc6
+		summarizeBy: average
+		sourceColumn: hls_perempuan
+
+	column apm_sd
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6bc57ce3-80ca-5a9c-a09d-76be21968544
+		summarizeBy: average
+		sourceColumn: apm_sd
+
+	column apm_smp
+		dataType: double
+		formatString: 0.00
+		lineageTag: 186a9c7b-e219-5fbb-87a5-ede92ad1fdc3
+		summarizeBy: average
+		sourceColumn: apm_smp
+
+	column apm_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 447b9c17-137f-5fa3-85c0-10c1440803cd
+		summarizeBy: average
+		sourceColumn: apm_sma
+
+	column aps_7_12
+		dataType: double
+		formatString: 0.00
+		lineageTag: 96378ecf-d3bb-5d73-9a1a-3fb0a0a044c4
+		summarizeBy: average
+		sourceColumn: aps_7_12
+
+	column aps_13_15
+		dataType: double
+		formatString: 0.00
+		lineageTag: 32fbb6d6-bd68-53b2-8162-56a9f978106a
+		summarizeBy: average
+		sourceColumn: aps_13_15
+
+	column aps_19_23
+		dataType: double
+		formatString: 0.00
+		lineageTag: 42611f97-10ca-5c41-8f66-5fbf2182c9dc
+		summarizeBy: average
+		sourceColumn: aps_19_23
+
+	column rls_15plus
+		dataType: double
+		formatString: 0.00
+		lineageTag: 963a2d75-dc79-5a9f-8ce6-0fa27da83901
+		summarizeBy: average
+		sourceColumn: rls_15plus
+
+	column tingkat_penyelesaian_sd
+		dataType: double
+		formatString: 0.00
+		lineageTag: d7fd46c7-7222-52df-8ea0-93d81ce1bc22
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_sd
+
+	column tingkat_penyelesaian_smp
+		dataType: double
+		formatString: 0.00
+		lineageTag: 74882c4f-86ae-5452-86c2-52a163a2b217
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_smp
+
+	column tingkat_penyelesaian_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 23f6dec9-e58b-57d8-8b91-c0e1972beb96
+		summarizeBy: average
+		sourceColumn: tingkat_penyelesaian_sma
+
+	column indeks_hls
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5fb1e806-5675-5790-a455-94f19cbde18d
+		summarizeBy: average
+		sourceColumn: indeks_hls
+
+	column indeks_rls
+		dataType: double
+		formatString: 0.00
+		lineageTag: 58fe7755-7bc3-5025-bf73-c0032e04d296
+		summarizeBy: average
+		sourceColumn: indeks_rls
+
+	column hls_lk_pr_rata2
+		dataType: double
+		formatString: 0.00
+		lineageTag: 65e37ea2-cd7d-5df4-8fd3-3d9382b57a92
+		summarizeBy: average
+		sourceColumn: hls_lk_pr_rata2
+
+	column jumlah_sekolah_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 67b25c1b-1b5e-5d30-9997-8ebf4dbdfb93
+		summarizeBy: sum
+		sourceColumn: jumlah_sekolah_sma
+
+	column jumlah_sekolah_negeri_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6b35269b-7127-5dfd-8dc1-819b04fd175c
+		summarizeBy: sum
+		sourceColumn: jumlah_sekolah_negeri_sma
+
+	column jumlah_sekolah_swasta_sma
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4d7663aa-3886-53a6-bded-0eac20e1c5ec
+		summarizeBy: sum
+		sourceColumn: jumlah_sekolah_swasta_sma
+
+	column persentase_ruang_kelas_rusak_ringan_sedang
+		dataType: double
+		formatString: 0.00
+		lineageTag: d6db34ed-0822-56ef-8f3c-944a138b6439
+		summarizeBy: average
+		sourceColumn: persentase_ruang_kelas_rusak_ringan_sedang
+
+	column persentase_ruang_kelas_rusak_berat
+		dataType: double
+		formatString: 0.00
+		lineageTag: 15717474-dcf9-5c85-a976-f35d9a7418cc
+		summarizeBy: average
+		sourceColumn: persentase_ruang_kelas_rusak_berat
+
+	column persentase_ketersediaan_air_bersih
+		dataType: double
+		formatString: 0.00
+		lineageTag: cb5f5624-ab6f-5de7-bb26-241b5b158dc2
+		summarizeBy: average
+		sourceColumn: persentase_ketersediaan_air_bersih
+
+	column persentase_ketersediaan_toilet
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4c431a05-d836-5b71-aac4-95b8dd88a7ca
+		summarizeBy: average
+		sourceColumn: persentase_ketersediaan_toilet
+
+	column sumber_publikasi_pendidikan_sma
+		dataType: string
+		lineageTag: a448b0f3-2023-54c2-8113-b0ef0cc608ae
+		summarizeBy: none
+		sourceColumn: sumber_publikasi_pendidikan_sma
+
+	column tabel_sumber_pendidikan_sma
+		dataType: string
+		lineageTag: 2d418ffb-ed03-5999-b748-77c4f75856c8
+		summarizeBy: none
+		sourceColumn: tabel_sumber_pendidikan_sma
+
+	column halaman_sumber_pendidikan_sma
+		dataType: string
+		lineageTag: 04decbba-c8e0-5a23-8a07-881c2adead17
+		summarizeBy: none
+		sourceColumn: halaman_sumber_pendidikan_sma
+
+	column periode_referensi_pendidikan_sma
+		dataType: string
+		lineageTag: eecce10a-6702-5459-9643-39dc8547b657
+		summarizeBy: none
+		sourceColumn: periode_referensi_pendidikan_sma
+
+	column status_pencocokan_data_sma
+		dataType: string
+		lineageTag: 8a937ba3-e4de-5c25-a3c4-b0cfabb95361
+		summarizeBy: none
+		sourceColumn: status_pencocokan_data_sma
+
+	column wilayah
+		dataType: string
+		lineageTag: 761fe1df-32f3-55b4-837b-f6b44601d0e4
+		summarizeBy: none
+		sourceColumn: wilayah
+
+	column kawasan
+		dataType: string
+		lineageTag: a7f5f73b-6d95-52a3-9fea-75e0203de9fd
+		summarizeBy: none
+		sourceColumn: kawasan
+
+	column provinsi_geo
+		dataType: string
+		lineageTag: e06e5e38-763a-5536-b7b7-8dac1ee35301
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: provinsi_geo
+
+	column latitude
+		dataType: double
+		lineageTag: d94f6eee-55e1-5df3-9443-193c2811175e
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: 81be4af2-8bff-5798-b933-d869921b9145
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column indeks_infrastruktur_komposit
+		dataType: double
+		formatString: 0.00
+		lineageTag: 02305ef7-7e89-59d2-88bb-45b81ac31dd0
+		summarizeBy: average
+		sourceColumn: indeks_infrastruktur_komposit
+
+	column persentase_ruang_kelas_rusak_total
+		dataType: double
+		formatString: 0.00
+		lineageTag: ad6a8d63-f986-59ef-9bde-a967d1264a4e
+		summarizeBy: average
+		sourceColumn: persentase_ruang_kelas_rusak_total
+
+	column gap_gender_hls
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1dd085d-77ec-539a-af6e-7286a08532a0
+		summarizeBy: average
+		sourceColumn: gap_gender_hls
+
+	column rasio_sekolah_negeri_persen
+		dataType: double
+		formatString: 0.00
+		lineageTag: 00261c36-496b-5ef8-9c01-b3a4517172b4
+		summarizeBy: average
+		sourceColumn: rasio_sekolah_negeri_persen
+
+	column jumlah_kabkota
+		dataType: int64
+		formatString: 0
+		lineageTag: 048345e3-9937-5761-8670-d059693c94e0
+		summarizeBy: sum
+		sourceColumn: jumlah_kabkota
+
+	column kk_min_indeks
+		dataType: double
+		formatString: 0.00
+		lineageTag: f1e3ab9f-cc33-5b59-bcfb-8708dbfe184b
+		summarizeBy: average
+		sourceColumn: kk_min_indeks
+
+	column kk_max_indeks
+		dataType: double
+		formatString: 0.00
+		lineageTag: dc289d1e-47bc-5756-aa69-596ef8336892
+		summarizeBy: average
+		sourceColumn: kk_max_indeks
+
+	column kk_std_indeks
+		dataType: double
+		formatString: 0.00
+		lineageTag: a6a56edf-ca5c-5b98-bcee-681cae757d11
+		summarizeBy: average
+		sourceColumn: kk_std_indeks
+
+	column gap_intraprovinsi_kk
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7e3e1b76-ecf8-547c-b513-0087b62b87c3
+		summarizeBy: average
+		sourceColumn: gap_intraprovinsi_kk
+
+	column kuadran_pendidikan
+		dataType: string
+		lineageTag: 20083371-ef42-56d4-8f6c-04928952e7cf
+		summarizeBy: none
+		sourceColumn: kuadran_pendidikan
+
+	column status_vs_rata_rata
+		dataType: string
+		lineageTag: 3b910b8b-a2d3-57b6-8369-be5e083ba07c
+		summarizeBy: none
+		sourceColumn: status_vs_rata_rata
+
+	column peringkat_indeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 038e3d34-1de5-5ecf-b1e5-abb6c28b8d6f
+		summarizeBy: none
+		sourceColumn: peringkat_indeks
+
+	column prediksi_indeks_ml
+		dataType: double
+		formatString: 0.00
+		lineageTag: aa377283-a57b-5f2d-a1c9-58ea8e749425
+		summarizeBy: average
+		sourceColumn: prediksi_indeks_ml
+
+	column prediksi_indeks_loocv
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1a5e58e4-2076-560b-bfbd-89c098fef023
+		summarizeBy: average
+		sourceColumn: prediksi_indeks_loocv
+
+	column residual_ml
+		dataType: double
+		formatString: 0.00
+		lineageTag: 29988c63-3323-51a7-9d2f-39e555b1d270
+		summarizeBy: average
+		sourceColumn: residual_ml
+
+	column residual_loocv
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6aa60670-4c6e-5b39-8c6f-b5fa985e628e
+		summarizeBy: average
+		sourceColumn: residual_loocv
+
+	partition Education = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Darren\Documents\BINUS\Project\education-inequality-dashboard\data\processed\education_2023_clean.csv"),[Delimiter=",", Columns=58, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"provinsi", type text}, {"tahun", Int64.Type}, {"persentase_ruang_kelas_sma_baik", type number}, {"guru_per_100_siswa_sma", type number}, {"persentase_peserta_didik_5_24_mengakses_internet", type number}, {"rasio_siswa_per_ruang_kelas_sma", type number}, {"aps_usia_16_18_persen", type number}, {"indeks_pendidikan", type number}, {"hls_metode_baru", type number}, {"rls_metode_baru", type number}, {"hls_laki_laki", type number}, {"hls_perempuan", type number}, {"apm_sd", type number}, {"apm_smp", type number}, {"apm_sma", type number}, {"aps_7_12", type number}, {"aps_13_15", type number}, {"aps_19_23", type number}, {"rls_15plus", type number}, {"tingkat_penyelesaian_sd", type number}, {"tingkat_penyelesaian_smp", type number}, {"tingkat_penyelesaian_sma", type number}, {"indeks_hls", type number}, {"indeks_rls", type number}, {"hls_lk_pr_rata2", type number}, {"jumlah_sekolah_sma", type number}, {"jumlah_sekolah_negeri_sma", type number}, {"jumlah_sekolah_swasta_sma", type number}, {"persentase_ruang_kelas_rusak_ringan_sedang", type number}, {"persentase_ruang_kelas_rusak_berat", type number}, {"persentase_ketersediaan_air_bersih", type number}, {"persentase_ketersediaan_toilet", type number}, {"sumber_publikasi_pendidikan_sma", type text}, {"tabel_sumber_pendidikan_sma", type text}, {"halaman_sumber_pendidikan_sma", type text}, {"periode_referensi_pendidikan_sma", type text}, {"status_pencocokan_data_sma", type text}, {"wilayah", type text}, {"kawasan", type text}, {"provinsi_geo", type text}, {"latitude", type number}, {"longitude", type number}, {"indeks_infrastruktur_komposit", type number}, {"persentase_ruang_kelas_rusak_total", type number}, {"gap_gender_hls", type number}, {"rasio_sekolah_negeri_persen", type number}, {"jumlah_kabkota", Int64.Type}, {"kk_min_indeks", type number}, {"kk_max_indeks", type number}, {"kk_std_indeks", type number}, {"gap_intraprovinsi_kk", type number}, {"kuadran_pendidikan", type text}, {"status_vs_rata_rata", type text}, {"peringkat_indeks", Int64.Type}, {"prediksi_indeks_ml", type number}, {"prediksi_indeks_loocv", type number}, {"residual_ml", type number}, {"residual_loocv", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
